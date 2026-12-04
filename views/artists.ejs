@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>歌手一覧</title>
+</head>
+<body>
+    <h1>歌手一覧</h1>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>歌手名</th>
+            <th>ジャンル</th>
+        </tr>
+
+        <% for(let i=0; i<data.length; i++){ %>
+        <tr>
+            <td><%= data[i].id %></td>
+            <td>
+                <a href="/artists/<%= i %>">
+                    <%= data[i].name %>
+                </a>
+            </td>
+            <td><%= data[i].genre %></td>
+        </tr>
+        <% } %>
+    </table>
+
+    <a href="/artists/create">追加</a>
+</body>
+</html>

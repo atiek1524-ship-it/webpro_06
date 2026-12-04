@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>登場人物詳細</title>
+</head>
+<body>
+    <h1>登場人物詳細</h1>
+
+    <p>ID：<%= data.id %></p>
+    <p>名前：<%= data.name %></p>
+    <p>所属：<%= data.affiliation %></p>
+    <p>役割：<%= data.role %></p>
+    <p>特徴：<%= data.description %></p>
+
+    <a href="/conan/edit/<%= id %>">編集</a>
+    <a href="/conan/delete/<%= id %>">削除</a>
+    <a href="/conan">一覧に戻る</a>
+</body>
+</html>

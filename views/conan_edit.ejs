@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>登場人物編集</title>
+</head>
+<body>
+    <h1>登場人物編集</h1>
+
+    <form action="/conan/update/<%= id %>" method="POST">
+
+        <p>名前：
+            <input type="text" name="name" value="<%= data.name %>">
+        </p>
+
+        <p>所属：
+            <input type="text" name="affiliation" value="<%= data.affiliation %>">
+        </p>
+
+        <p>役割：
+            <input type="text" name="role" value="<%= data.role %>">
+        </p>
+
+        <p>特徴：
+            <input type="text" name="description" value="<%= data.description %>">
+        </p>
+
+        <input type="submit" value="登録">
+    </form>
+
+    <a href="/conan">一覧に戻る</a>
+</body>
+</html>

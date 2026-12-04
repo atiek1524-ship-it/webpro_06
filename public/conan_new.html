@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>登場人物追加</title>
+</head>
+<body>
+    <h1>登場人物追加</h1>
+
+    <form action="/conan" method="POST">
+
+        <p>名前：
+            <input type="text" name="name">
+        </p>
+
+        <p>所属：
+            <input type="text" name="affiliation">
+        </p>
+
+        <p>役割：
+            <input type="text" name="role">
+        </p>
+
+        <p>特徴：
+            <input type="text" name="description">
+        </p>
+
+        <input type="submit" value="登録">
+    </form>
+
+    <a href="/conan">一覧に戻る</a>
+</body>
+</html>

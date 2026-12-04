@@ -1,3 +1,5 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
@@ -157,6 +159,147 @@ app.post("/soccer/update/:number", (req, res) => {
 
   console.log(soccer_japan);
   res.redirect('/soccer');
+});
+
+// 歌手情報
+let artists = [
+  { id:1, name:"SEKAI NO OWARI", genre:"J-POP", debutYear:2011, representativeSong:"RPG" },
+  { id:2, name:"Aimer", genre:"J-POP", debutYear:2011, representativeSong:"残響散歌" },
+  { id:3, name:"米津玄師", genre:"J-POP", debutYear:2012, representativeSong:"Lemon" },
+];
+
+let nextArtistId = 4;
+
+// 一覧
+app.get("/artists", (req, res) => {
+  res.render('artists', {data: artists});
+});
+
+// Create
+app.get("/artists/create", (req, res) => {
+  res.redirect('/public/artists_new.html');
+});
+
+// Read
+app.get("/artists/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = artists[number];
+  res.render('artists_detail', {id: number, data: detail});
+});
+
+// Delete
+app.get("/artists/delete/:number", (req, res) => {
+  artists.splice(req.params.number, 1);
+  res.redirect('/artists');
+});
+
+// Create
+app.post("/artists", (req, res) => {
+  const id = nextArtistId++;
+  const name = req.body.name;
+  const genre = req.body.genre;
+  const debutYear = req.body.debutYear;
+  const representativeSong = req.body.representativeSong;
+
+  artists.push({
+    id: id,
+    name: name,
+    genre: genre,
+    debutYear: debutYear,
+    representativeSong: representativeSong
+  });
+
+  console.log(artists);
+  res.redirect('/artists');
+});
+
+// Edit
+app.get("/artists/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = artists[number];
+  res.render('artists_edit', {id: number, data: detail});
+});
+
+// Update
+app.post("/artists/update/:number", (req, res) => {
+  artists[req.params.number].name = req.body.name;
+  artists[req.params.number].genre = req.body.genre;
+  artists[req.params.number].debutYear = req.body.debutYear;
+  artists[req.params.number].representativeSong = req.body.representativeSong;
+
+  console.log(artists);
+  res.redirect('/artists');
+});
+
+// 名探偵コナン登場人物
+let conan = [
+  { id:1, name:"江戸川コナン", affiliation:"帝丹小学校", role:"探偵", description:"正体は工藤新一" },
+  { id:2, name:"毛利蘭", affiliation:"帝丹高校", role:"高校生", description:"空手が得意" },
+  { id:3, name:"灰原哀", affiliation:"少年探偵団", role:"小学生", description:"元黒ずくめの組織の研究者" },
+  { id:4, name:"毛利小五郎", affiliation:"毛利探偵事務所", role:"探偵", description:"眠りの小五郎" },
+];
+
+let nextConanId = 5;
+
+// 一覧
+app.get("/conan", (req, res) => {
+  res.render('conan', {data: conan});
+});
+
+// Create
+app.get("/conan/create", (req, res) => {
+  res.redirect('/public/conan_new.html');
+});
+
+// Read
+app.get("/conan/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = conan[number];
+  res.render('conan_detail', {id: number, data: detail});
+});
+
+// Delete
+app.get("/conan/delete/:number", (req, res) => {
+  conan.splice(req.params.number, 1);
+  res.redirect('/conan');
+});
+
+// Create
+app.post("/conan", (req, res) => {
+  const id = nextConanId++;
+  const name = req.body.name;
+  const affiliation = req.body.affiliation;
+  const role = req.body.role;
+  const description = req.body.description;
+
+  conan.push({
+    id: id,
+    name: name,
+    affiliation: affiliation,
+    role: role,
+    description: description
+  });
+
+  console.log(conan);
+  res.redirect('/conan');
+});
+
+// Edit
+app.get("/conan/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = conan[number];
+  res.render('conan_edit', {id: number, data: detail});
+});
+
+// Update
+app.post("/conan/update/:number", (req, res) => {
+  conan[req.params.number].name = req.body.name;
+  conan[req.params.number].affiliation = req.body.affiliation;
+  conan[req.params.number].role = req.body.role;
+  conan[req.params.number].description = req.body.description;
+
+  console.log(conan);
+  res.redirect('/conan');
 });
 
 app.get("/hello1", (req, res) => {

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>登場人物一覧</title>
+</head>
+<body>
+    <h1>名探偵コナン登場人物一覧</h1>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>名前</th>
+            <th>所属</th>
+        </tr>
+
+        <% for(let i=0; i<data.length; i++){ %>
+        <tr>
+            <td><%= data[i].id %></td>
+            <td>
+                <a href="/conan/<%= i %>">
+                    <%= data[i].name %>
+                </a>
+            </td>
+            <td><%= data[i].affiliation %></td>
+        </tr>
+        <% } %>
+    </table>
+
+    <a href="/conan/create">追加</a>
+</body>
+</html>

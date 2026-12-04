@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>歌手情報編集</title>
+</head>
+<body>
+    <h1>歌手情報編集</h1>
+
+    <form action="/artists/update/<%= id %>" method="POST">
+
+        <p>歌手名：
+            <input type="text" name="name" value="<%= data.name %>">
+        </p>
+
+        <p>ジャンル：
+            <input type="text" name="genre" value="<%= data.genre %>">
+        </p>
+
+        <p>デビュー年：
+            <input type="number" name="debutYear" value="<%= data.debutYear %>">
+        </p>
+
+        <p>代表曲：
+            <input type="text" name="representativeSong" value="<%= data.representativeSong %>">
+        </p>
+
+        <input type="submit" value="登録">
+    </form>
+
+    <a href="/artists">一覧に戻る</a>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>歌手詳細</title>
+</head>
+<body>
+    <h1>歌手詳細</h1>
+
+    <p>ID：<%= data.id %></p>
+    <p>歌手名：<%= data.name %></p>
+    <p>ジャンル：<%= data.genre %></p>
+    <p>デビュー年：<%= data.debutYear %></p>
+    <p>代表曲：<%= data.representativeSong %></p>
+
+    <a href="/artists/edit/<%= id %>">編集</a>
+    <a href="/artists/delete/<%= id %>">削除</a>
+    <a href="/artists">一覧に戻る</a>
+</body>
+</html>
